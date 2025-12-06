@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Info Portal</title>
+
+  <style>
+    :root{--max-width:1000px;--accent:#246bff;--muted:#6b7280;--bg:#f7f8fb;--footer-bg:#f3f4f6}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:0;background:var(--bg);color:#111;line-height:1.4}
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 1rem}
+    .site-header{background:white;padding:1rem 0;border-bottom:1px solid #eee}
+    .site-header h1{margin:0;font-size:1.5rem}
+    .site-header p{margin:4px 0 0;color:var(--muted)}
+    .main-nav{background:white}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.5rem 0}
+    .brand{font-weight:700;color:var(--accent);text-decoration:none}
+    .nav-toggle{display:none;background:transparent;border:0;font-size:1.4rem;cursor:pointer}
+    .nav-links{list-style:none;margin:0;padding:0;display:flex;gap:1rem;align-items:center}
+    .nav-links a{text-decoration:none;color:#111;padding:0.45rem 0.6rem;border-radius:6px;display:inline-block}
+    .nav-links a:hover{background:rgba(36,107,255,0.06)}
+    .main-content{display:flex;flex-direction:column;gap:2rem;padding:2rem 0}
+    .center-card{background:white;padding:1.25rem;border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,0.06);max-width:480px;margin:0 auto}
+    .center-card h2{margin-top:0}
+    .site-footer{background:var(--footer-bg);padding:1rem 0;color:#374151;text-align:center;border-top:1px solid #e6e7ea}
+    @media (max-width:760px){
+      .nav-toggle{display:inline-block}
+      .nav-links{position:absolute;top:64px;right:1rem;background:white;flex-direction:column;padding:0.5rem;border-radius:8px;box-shadow:0 8px 24px rgba(16,24,40,0.08);display:none}
+      .nav-links.show{display:flex}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Student Info Portal</h1>
+      <p>Access student profiles, records and resources</p>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#">SIP</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#">Home</a></li>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#records">Records</a></li>
+        <li><a href="#help">Help</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <section class="center-card" id="home">
+      <h2>Student Login</h2>
+      <p>Simple portal home. (Login form will be added later.)</p>
+    </section>
+
+    <section class="container">
+      <h3>Welcome students</h3>
+      <p>Use the menu to navigate your profile and records.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2025</span> Student Info Portal</p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        const shown = navLinks.classList.toggle('show');
+        navToggle.setAttribute('aria-expanded', shown ? 'true' : 'false');
+      });
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
